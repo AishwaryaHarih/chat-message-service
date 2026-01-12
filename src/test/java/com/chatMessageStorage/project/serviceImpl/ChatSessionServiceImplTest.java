@@ -86,10 +86,10 @@ public class ChatSessionServiceImplTest {
 		when(sessionRepo.findById(sessionId)).thenReturn(Optional.of(session));
 
 		// Act
-		Optional<ChatSessions> result = chatSessionsService.getSessions(sessionId);
+		ChatSessions result = chatSessionsService.getSessions(sessionId);
 
 		// Assert
-		assertTrue(result.isPresent());
+		assertNotNull(result);
 		verify(sessionRepo).findById(sessionId);
 	}
 

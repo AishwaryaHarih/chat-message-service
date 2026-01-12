@@ -15,7 +15,6 @@ import lombok.NoArgsConstructor;
 @Data
 @Document(collection = "chatSession")
 public class ChatSessions {
-	@Id
 	private String sessionId;
 	private String userId;
 	private String sessionName;

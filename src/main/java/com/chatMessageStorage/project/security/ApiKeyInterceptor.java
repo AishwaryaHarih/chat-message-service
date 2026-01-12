@@ -17,6 +17,10 @@ public class ApiKeyInterceptor implements HandlerInterceptor {
     public boolean preHandle(HttpServletRequest request,
                              HttpServletResponse response,
                              Object handler) throws Exception {
+    	String uri = request.getRequestURI();
+    	if (uri.startsWith("/swagger-ui") || uri.startsWith("/v3/api-docs") || uri.equals("/swagger-ui.html")) {
+            return true;
+        }
 
         String requestKey = request.getHeader("X-API-KEY");
 

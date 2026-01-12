@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.chatMessageStorage.project.DTO.CreateSessionDTO;
+import com.chatMessageStorage.project.exception.ResourceNotFoundException;
 import com.chatMessageStorage.project.model.ChatSessions;
 import com.chatMessageStorage.project.service.ChatSessionService;
 
@@ -38,9 +39,11 @@ public class ChatSessionController {
 
 	@GetMapping("/{sessionIds}")
 	public ResponseEntity<ChatSessions> getSessions(@PathVariable String sessionIds) {
-		Optional<ChatSessions> session = chatSessionService.getSessions(sessionIds);
-
-		return session.map(ResponseEntity::ok).orElse(ResponseEntity.notFound().build());
+		ChatSessions session = chatSessionService.getSessions(sessionIds);
+		if(session == null) {
+			return ResponseEntity.notFound().build();
+		}else
+			return ResponseEntity.ok(session);
 
 	}
 
